@@ -21,3 +21,11 @@ def get_all_columns(array) -> list:
     column_count: int = array.shape[1]
     to_return: list = [array[:, i] for i in range(column_count)]
     return to_return
+
+
+def get_index_of_min(array: list) -> int:
+    return min(range(len(array)), key=array.__getitem__)
+
+def get_index_of_max(array: list) -> int:
+    return max(range(len(array)), key=array.__getitem__)
+

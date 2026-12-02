@@ -1,2 +1,2 @@
-# AoC 2020-2024
+# AoC 2020-2026
 Languages: Python

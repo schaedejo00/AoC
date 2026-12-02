@@ -29,7 +29,29 @@ def get_input(year: int, day: int) -> str:
             return f"Error fetching input: {response.status_code}"
 
 
+
 def get_grid(inp: str) -> tuple[dict[tuple[int, int], str], int, int]:
+    """
+       Parse a multiline string into a sparse grid representation.
+
+       Converts a string where rows are separated by newlines into a dictionary
+       mapping (row, col) coordinate tuples to their corresponding characters.
+       Assumes all rows have equal length (uses first row to determine column count).
+
+       Args:
+           inp: Multiline string representing the grid (rows separated by '\\n')
+
+       Returns:
+           tuple[dict[tuple[int, int], str], int, int]:
+               - grid: Dictionary with (r, c) -> char mappings
+               - nr: Number of rows
+               - nc: Number of columns (length of first row)
+
+       Example:
+           > grid, nr, nc = get_grid("ab\\nc")
+           > grid[(0, 0)]  # 'a'
+           > (nr, nc)      # (2, 2)
+       """
     grid: dict[tuple[int, int], str] = dict()
     inp = inp.split('\n')
     for r, row in enumerate(inp):
