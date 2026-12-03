@@ -11,8 +11,8 @@ def get_steps(start:str, end:str, pattern:str="roygbvroygbv") -> int:
 input_data: str = get_input(2026, 2)
 #input_data: str = "roygbvroygbvroygbv"
 
-rang: dict[str, int] = {"r":6, "v":5, "b":4, "g":3, "y":2, "o":1}
-input_data = sorted(input_data, reverse=True, key=rang.__getitem__)
+rang: str = "oygbvr"[::-1]
+input_data = sorted(input_data, key=rang.index)
 last: str = "r"
 steps: int = 0
 
